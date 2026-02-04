@@ -5,8 +5,10 @@
   "license": "ISC",
   "author": "",
   "type": "module",
-  "main": "index.js",
+  "main": "server.ts",
   "scripts": {
+    "start": "node server.ts",
+    "dev": "node --watch server.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
