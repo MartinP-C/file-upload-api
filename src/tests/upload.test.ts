@@ -9,7 +9,7 @@ test("POST to upload", () => {
     const res = await testApp
       .post("/upload")
       .set("Content-Type", "text/csv")
-      .send();
+      .attach("CSV", "TEST");
 
     assert.strictEqual(res.status, 200);
   });
@@ -21,5 +21,30 @@ test("POST to upload", () => {
       .send();
 
     assert.strictEqual(res.status, 400);
+  });
+
+  it("should reject empty file with reason", async () => {
+    const res = await testApp
+      .post("/upload")
+      .set("Content-Type", "text/csv")
+      .send();
+
+    assert.strictEqual(res.status, 400);
+    assert.ok(res.body.error);
+  });
+
+  it("should handle a single CSV file", async () => {
+    const res = await testApp
+      .post("/upload")
+      .set("Content-Type", "text/csv")
+      .attach(
+        "example.csv",
+        `name,email
+John Doe,john@example.com
+Jane Smith,invalid-email
+`,
+      );
+
+    assert.strictEqual(res.status, 200);
   });
 });
