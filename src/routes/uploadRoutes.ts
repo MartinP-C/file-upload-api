@@ -19,6 +19,7 @@ const uploadMiddleware = multer({
         new AppError({ message: "Only CSV files are allowed", status: 400 }),
       );
     }
+
     callback(null, true);
   },
 });
