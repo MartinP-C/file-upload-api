@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
+import logger from "../utils/logger.ts";
 
 export class AppError extends Error {
   public readonly status: number;
@@ -16,7 +17,7 @@ export class AppError extends Error {
 }
 
 export const errorHandler = (
-  err: AppError,
+  err: Error,
   req: Request,
   res: Response,
   // Not an error handler unless 4 parameters
@@ -29,7 +30,7 @@ export const errorHandler = (
     });
   }
 
-  console.error("Unhandled error:", err);
+  logger.error(`Unhandled server error: ${err.message}`);
 
   return res.status(500).json({
     error: "INTERNAL_SERVER_ERROR",
