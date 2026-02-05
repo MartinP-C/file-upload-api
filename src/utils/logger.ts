@@ -1,7 +1,9 @@
 import winston from "winston";
 
+const level = (process.env.LOG_LEVEL || "info").toLowerCase();
+
 const logger = winston.createLogger({
-  level: "info",
+  level,
   format: winston.format.json(),
   transports: [
     new winston.transports.Console(),
