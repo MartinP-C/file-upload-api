@@ -1,8 +1,11 @@
+import dotenv from "dotenv";
+
+dotenv.config();
+
 import app from "./app.ts";
 import logger from "./src/utils/logger.ts";
 
-// TODO: move port number to env
-const PORT = 1234;
+const PORT = process.env.PORT;
 
 app.listen(PORT, () => {
   logger.info(`Server started on port ${PORT}`);
