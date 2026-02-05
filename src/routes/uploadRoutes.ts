@@ -3,6 +3,7 @@ import multer, { memoryStorage } from "multer";
 import uploadCsvHandler from "../handlers/uploadCsv.ts";
 import path from "node:path";
 import { AppError } from "../middlewares/errorHandler.ts";
+import rateLimit from "express-rate-limit";
 
 const router = Router();
 
@@ -24,6 +25,9 @@ const uploadMiddleware = multer({
   },
 });
 
+const limiter = rateLimit({ windowMs: 60 * 1000, limit: 10 });
+
+router.use(limiter);
 router.post("/", uploadMiddleware.single("file"), uploadCsvHandler);
 
 export default router;
