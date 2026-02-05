@@ -3,8 +3,8 @@ import { Readable } from "node:stream";
 import type { Either } from "./Either.ts";
 
 const parseCsvFromBuffer = async (buffer: Buffer) => {
-  return new Promise<Either<Array<Record<string, string>>>>((res) => {
-    const results: Array<Record<string, string>> = [];
+  return new Promise<Either<Array<{ email: string; name: string }>>>((res) => {
+    const results: Array<{ email: string; name: string }> = [];
 
     Readable.from(buffer)
       .pipe(csvParser())
