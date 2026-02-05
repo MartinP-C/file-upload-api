@@ -33,7 +33,6 @@ export const errorHandler = (
   logger.error(`Unhandled server error: ${err.message}`);
 
   return res.status(500).json({
-    error: "INTERNAL_SERVER_ERROR",
-    message: "Something went wrong",
+    message: err.message,
   });
 };
