@@ -2,8 +2,8 @@ import csvParser from "csv-parser";
 import { Readable } from "node:stream";
 
 const parseCsvFromBuffer = (buffer: Buffer) => {
-  return new Promise<string[]>((res, rej) => {
-    const results: string[] = [];
+  return new Promise<Array<Record<string, string>>>((res, rej) => {
+    const results: Array<Record<string, string>> = [];
 
     Readable.from(buffer)
       .pipe(csvParser())

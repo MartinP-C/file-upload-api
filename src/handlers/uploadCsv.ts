@@ -1,5 +1,6 @@
 import type { RequestHandler } from "express";
 import parseCsvFromBuffer from "../utils/parseCsvFromStream.ts";
+import validationJob from "../utils/validationJobs.ts";
 
 const uploadCsvHandler: RequestHandler = async (req, res) => {
   if (!req.headers["content-type"]?.startsWith("multipart/form")) {
@@ -15,9 +16,17 @@ const uploadCsvHandler: RequestHandler = async (req, res) => {
   }
 
   const parsedCsv = await parseCsvFromBuffer(csvFile.buffer);
-  console.log("parsedCsv", parsedCsv);
 
-  res.status(200).json();
+  const jobAddResult = validationJob.addJob(parsedCsv);
+
+  if (jobAddResult.result === "success") {
+    return res.status(200).json({
+      uploadId: jobAddResult.uuid,
+      message: "File uploaded successfully. Processing started.",
+    });
+  } else {
+    return res.status(500).json({ message: "Could not " });
+  }
 };
 
 export default uploadCsvHandler;

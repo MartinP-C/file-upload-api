@@ -25,5 +25,6 @@ test("POST to upload", () => {
     });
 
     assert.strictEqual(res.status, 200);
+    console.log(res.body.uploadId)
   });
 });
