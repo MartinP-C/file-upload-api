@@ -85,21 +85,23 @@ const validationJob = {
 
     if (job) {
       const records = Object.values(job.details);
-      const processedRecords = records.filter((d) => d.processed).length;
+      const processedRecords = records.filter(
+        (d) => d.processed && d.valid,
+      ).length;
 
       const failedRecords = records.filter(
         (d) => d.processed && !d.valid,
       ).length;
 
       const status =
-        processedRecords === 0
+        processedRecords + failedRecords === 0
           ? "NOT STARTED"
-          : processedRecords === job.totalRecords
+          : processedRecords + failedRecords === job.totalRecords
             ? "COMPLETE"
             : "IN PROGRESS";
 
       const jobStatus: JobStatus = {
-        details: job.details,
+        details: records,
         failedRecords,
         processedRecords,
         status,
