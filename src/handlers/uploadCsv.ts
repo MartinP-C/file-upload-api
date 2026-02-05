@@ -1,6 +1,6 @@
 import type { RequestHandler } from "express";
 import { AppError } from "../middlewares/errorHandler.ts";
-import parseCsvFromBuffer from "../utils/parseCsvFromStream.ts";
+import parseCsvFromBuffer from "../utils/parseCsv.ts";
 import validationJob from "../utils/validationJobs.ts";
 
 const uploadCsvHandler: RequestHandler = async (req, res) => {
