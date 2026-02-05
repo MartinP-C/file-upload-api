@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import type { MaybeValid } from "./pretendEmailValidation.ts";
+import type { MaybeValid } from "./mockValidateEmail.ts";
 import PQueue from "p-queue";
-import emailValidation from "./pretendEmailValidation.ts";
+import validateEmail from "./mockValidateEmail.ts";
 import type { Either } from "./Either.ts";
 
 type JobItemDetail = { name: string; email: string };
@@ -44,7 +44,7 @@ const validationJob = {
 
       list.forEach((item, index) => {
         processQueue.add(async () => {
-          const result = await emailValidation(item.email);
+          const result = await validateEmail(item.email);
 
           const job = jobMap.get(uuid);
 

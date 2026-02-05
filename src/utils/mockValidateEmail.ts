@@ -2,7 +2,7 @@ export type Valid = { valid: true };
 export type Invalid = { valid: false; invalidReason: string };
 export type MaybeValid = Valid | Invalid;
 
-const emailValidation = async (email: unknown) => {
+const validateEmail = async (email: unknown) => {
   return new Promise<MaybeValid>((res, rej) => {
     setTimeout(() => {
       if (typeof email === "string") {
@@ -18,4 +18,4 @@ const emailValidation = async (email: unknown) => {
   });
 };
 
-export default emailValidation;
+export default validateEmail;
