@@ -25,6 +25,27 @@ test("POST to upload", () => {
     });
 
     assert.strictEqual(res.status, 200);
-    console.log(res.body.uploadId)
+  });
+
+  it("should return a job ID that can be queried", async () => {
+    const csvPath = path.join(import.meta.dirname, "./fixtures/example.csv");
+
+    const res = await testApp.post("/upload").attach("file", csvPath, {
+      filename: "example.csv",
+      contentType: "text/csv",
+    });
+
+    assert.strictEqual(res.status, 200);
+
+    setTimeout(async () => {
+      const jobId = res.body.uploadId;
+
+      const statusResponse = await testApp.get(`/status/${jobId}`);
+
+      assert.strictEqual(statusResponse.status, 200);
+      assert.strictEqual(statusResponse.body.uploadId, jobId);
+      assert.strictEqual(statusResponse.body.totalRecords, 3);
+      assert.strictEqual(statusResponse.body.failedRecords, 2);
+    }, 5000);
   });
 });
