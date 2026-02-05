@@ -1,18 +1,23 @@
 import type { RequestHandler } from "express";
+import { AppError } from "../middlewares/errorHandler.ts";
 import parseCsvFromBuffer from "../utils/parseCsvFromStream.ts";
 import validationJob from "../utils/validationJobs.ts";
 
 const uploadCsvHandler: RequestHandler = async (req, res) => {
   if (!req.headers["content-type"]?.startsWith("multipart/form")) {
-    return res
-      .status(400)
-      .json({ error: 'Content-Type must be "multipart/form"' });
+    throw new AppError({
+      status: 400,
+      message: 'Content-Type must be "multipart/form"',
+    });
   }
 
   const csvFile = req.file;
 
   if (csvFile === undefined) {
-    return res.status(400).json({ error: "Must include a file" });
+    throw new AppError({
+      status: 400,
+      message: "Must include a file",
+    });
   }
 
   const parsedCsv = await parseCsvFromBuffer(csvFile.buffer);
@@ -25,7 +30,7 @@ const uploadCsvHandler: RequestHandler = async (req, res) => {
       message: "File uploaded successfully. Processing started.",
     });
   } else {
-    return res.status(500).json({ message: "Could not " });
+    throw new AppError({ status: 500, message: "Could not create job" });
   }
 };
 
