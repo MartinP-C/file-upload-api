@@ -20,9 +20,13 @@ const uploadCsvHandler: RequestHandler = async (req, res) => {
     });
   }
 
-  const parsedCsv = await parseCsvFromBuffer(csvFile.buffer);
+  const parsedCsvResult = await parseCsvFromBuffer(csvFile.buffer);
 
-  const jobAddResult = validationJob.addJob(parsedCsv);
+  if (parsedCsvResult.result === "Failure") {
+    throw new AppError({ status: 500, message: parsedCsvResult.reason });
+  }
+
+  const jobAddResult = validationJob.addJob(parsedCsvResult.value);
 
   if (jobAddResult.result === "success") {
     return res.status(200).json({

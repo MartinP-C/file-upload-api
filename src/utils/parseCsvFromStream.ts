@@ -1,8 +1,9 @@
 import csvParser from "csv-parser";
 import { Readable } from "node:stream";
+import type { Either } from "./Either.ts";
 
-const parseCsvFromBuffer = (buffer: Buffer) => {
-  return new Promise<Array<Record<string, string>>>((res, rej) => {
+const parseCsvFromBuffer = async (buffer: Buffer) => {
+  return new Promise<Either<Array<Record<string, string>>>>((res) => {
     const results: Array<Record<string, string>> = [];
 
     Readable.from(buffer)
@@ -11,9 +12,11 @@ const parseCsvFromBuffer = (buffer: Buffer) => {
         results.push(d);
       })
       .on("end", () => {
-        res(results);
+        res({ result: "Success", value: results });
       })
-      .on("error", rej);
+      .on("error", (e) => {
+        res({ result: "Failure", reason: e.message });
+      });
   });
 };
 
