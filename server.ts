@@ -1,7 +1,4 @@
-import dotenv from "dotenv";
-
-dotenv.config();
-
+import "dotenv/config";
 import app from "./app.ts";
 import logger from "./src/utils/logger.ts";
 
